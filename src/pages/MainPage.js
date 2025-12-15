@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import styled from 'styled-components';
 import { useNavigate } from 'react-router-dom';
 import ProfileCard from '../components/ProfileCard';
-import axios from 'axios';
+import api from '../api';
 import { useAuth } from '../hooks/useAuth';
 
 // =====================================
@@ -18,6 +18,7 @@ const HeroSection = styled.div`
   align-items: center;
   color: #ffffff;
   text-align: center;
+
 
   @media (max-width: 768px) {
     height: 50vh;
@@ -236,7 +237,7 @@ const MainPage = () => {
   const [topMatches, setTopMatches] = useState([]);
   const [randomProfiles, setRandomProfiles] = useState([]); 
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [, setError] = useState(null);
 
   // 1. 랜덤 프로필 가져오기
   useEffect(() => {
@@ -274,11 +275,11 @@ const MainPage = () => {
         const headers = { Authorization: `Bearer ${token}` };
 
         // (1) 내 정보
-        const meRes = await axios.get('http://localhost:3000/api/users/me', { headers });
+        const meRes = await api.get('/api/users/me', { headers });
         const myTags = parseTags(meRes.data.tags);
 
         // (2) 후보 목록
-        const candRes = await axios.get('http://localhost:3000/api/matches/candidates', { headers });
+        const candRes = await api.get('/api/matches/candidates', { headers });
         const candidates = Array.isArray(candRes.data) ? candRes.data : [];
 
         // (3) 점수 계산

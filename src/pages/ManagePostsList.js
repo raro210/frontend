@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
-import axios from 'axios';
+import api from '../api';
 
 const ManagePostsList = () => {
   const navigate = useNavigate();
@@ -21,7 +21,7 @@ const ManagePostsList = () => {
         }
 
         // 🔑 [핵심 수정 2] 주소를 '/api/posts/my'로 변경하고, 헤더에 토큰 추가!
-        const response = await axios.get('http://localhost:3000/api/posts/my', {
+        const response = await api.get('/api/posts/my', {
             headers: { Authorization: `Bearer ${token}` }
         });
         
@@ -41,7 +41,7 @@ const ManagePostsList = () => {
     try {
       const token = localStorage.getItem('token') || localStorage.getItem('jwtToken'); 
       
-      await axios.delete(`http://localhost:3000/api/posts/${postId}`, {
+      await api.delete(`/api/posts/${postId}`, {
           headers: { Authorization: `Bearer ${token}` }
       });
       

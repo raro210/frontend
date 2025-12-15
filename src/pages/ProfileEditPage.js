@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import styled from 'styled-components';
-import axios from 'axios';
+import api from '../api';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import TagSelector from '../components/TagSelector';
@@ -54,11 +54,11 @@ const ProfileEditPage = () => {
     const fetchData = async () => {
         try {
             // 학과 목록 가져오기
-            const majorRes = await axios.get('http://localhost:3000/api/majors');
+            const majorRes = await api.get('/api/majors');
             setMajorsList(majorRes.data);
 
             // 내 정보 가져오기
-            const meRes = await axios.get('http://localhost:3000/api/users/me', {
+            const meRes = await api.get('/api/users/me', {
                 headers: { Authorization: `Bearer ${token}` }
             });
             const user = meRes.data;
@@ -106,7 +106,7 @@ const ProfileEditPage = () => {
               tags: talentTags // 배열 그대로 보냄 (백엔드에서 합쳐줌)
           };
 
-          await axios.put('http://localhost:3000/api/users/me', updateData, {
+          await api.put('/api/users/me', updateData, {
               headers: { Authorization: `Bearer ${token}` }
           });
 

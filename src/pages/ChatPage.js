@@ -2,10 +2,11 @@ import React, { useEffect, useState, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import io from 'socket.io-client';
 import styled from 'styled-components';
-import axios from 'axios'; // 💡 API 호출용 axios 추가
+import api from '../api';
 import { useAuth } from '../hooks/useAuth'; 
 
-const socket = io.connect("http://localhost:3000");
+const SOCKET_URL = process.env.REACT_APP_SOCKET_URL || process.env.REACT_APP_API_URL || 'http://localhost:3000';
+const socket = io(SOCKET_URL);
 
 const ChatPage = () => {
     const { userId: partnerId } = useParams();
@@ -27,7 +28,7 @@ const ChatPage = () => {
             console.log(`🏠 채팅방 입장: ${roomId}`);
 
             // DB에서 지난 대화 가져오기
-            axios.get(`http://localhost:3000/api/messages/${roomId}`, {
+            api.get(`/api/messages/${roomId}`, {
                 headers: { Authorization: `Bearer ${token}` }
             })
             .then((res) => {

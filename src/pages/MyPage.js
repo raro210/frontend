@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import styled from 'styled-components';
-import axios from 'axios';
+import api from '../api';
 import { useAuth } from '../hooks/useAuth';
 import { useNavigate } from 'react-router-dom'; // 👈 페이지 이동을 위해 추가
 
@@ -113,7 +113,7 @@ const MyPage = () => {
   useEffect(() => {
     const fetchMyInfo = async () => {
       try {
-        const res = await axios.get('http://localhost:3000/api/users/me', {
+        const res = await api.get('/api/users/me', {
           headers: { Authorization: `Bearer ${token}` }
         });
         setUser(res.data);

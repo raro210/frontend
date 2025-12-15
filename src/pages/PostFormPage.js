@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import styled from 'styled-components';
-import axios from 'axios';
+import api from '../api';
 import { useNavigate, useParams } from 'react-router-dom'; // 💡 useParams 추가
 import { useAuth } from '../hooks/useAuth';
 
@@ -78,7 +78,7 @@ const PostFormPage = () => {
     if (isEditMode) {
       const fetchPost = async () => {
         try {
-          const response = await axios.get(`http://localhost:3000/api/posts/${postId}`);
+          const response = await api.get(`/api/posts/${postId}`);
           // 서버에서 받아온 데이터로 input 채우기
           setTitle(response.data.title);
           setContent(response.data.content);
@@ -104,14 +104,14 @@ const PostFormPage = () => {
     try {
         if (isEditMode) {
             // 💡 수정 모드일 때: PUT 요청 보내기
-            await axios.put(`http://localhost:3000/api/posts/${postId}`, 
+            await api.put(`/api/posts/${postId}`, 
                 { title, content }, 
                 { headers: { Authorization: `Bearer ${token}` } }
             );
             alert("게시물이 수정되었습니다!");
         } else {
             // 💡 작성 모드일 때: POST 요청 보내기 (기존 로직)
-            await axios.post('http://localhost:3000/api/posts', 
+            await api.post('/api/posts', 
                 { title, content }, 
                 { headers: { Authorization: `Bearer ${token}` } }
             );
