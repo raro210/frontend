@@ -2,8 +2,8 @@ import React, { useState, useEffect } from 'react';
 import styled from 'styled-components';
 import { useLocation, useNavigate } from 'react-router-dom';
 import TagSelector from '../components/TagSelector';
-import axios from 'axios'; 
 import { useAuth } from '../hooks/useAuth'; 
+import api from '../api';
 
 // --- [Styled Components Definitions] ---
 const AuthContainer = styled.div`
@@ -149,15 +149,16 @@ const AuthPage = () => {
 
   // 1. 화면 켜질 때 학과 목록 가져오기
   useEffect(() => {
-      axios.get('http://localhost:3000/api/majors')
-          .then((response) => {
-              console.log("학과 목록 로드 성공:", response.data); // 디버깅용 로그
-              setMajorsList(response.data); 
-          })
-          .catch((error) => {
-              console.error("학과 목록 로드 실패 (서버 켜져 있는지 확인하세요):", error);
-          });
-  }, []);
+    api.get('/api/majors')
+      .then((response) => {
+        console.log("학과 목록 로드 성공:", response.data);
+        setMajorsList(response.data);
+      })
+      .catch((error) => {
+        console.error("학과 목록 로드 실패:", error.response?.data || error.message);
+       });
+}, []);
+
 
   // 2. 모드 전환
   useEffect(() => {

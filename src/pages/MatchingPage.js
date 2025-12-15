@@ -163,7 +163,7 @@ const MatchingPage = () => {
               navigate('/auth');
               return;
           }
-          const headers = { Authorization: `Bearer ${token}` };
+         
 
           // (1) 백엔드 요청 (일단 랜덤으로 데려옴)
           const candRes = await getCandidates();
